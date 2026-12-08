@@ -1,6 +1,6 @@
 services:
   server:
-    image: ${KAIRO_IMAGE:-ghcr.io/chnyouth/kairo-server:latest}
+    image: ${KAIRO_IMAGE:-lemonli77/kairo-server:latest}
     container_name: kairo-server
     restart: unless-stopped
     ports:

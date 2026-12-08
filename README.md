@@ -54,9 +54,10 @@ pnpm dev:desktop
 
 ### 方式一：拉取预构建镜像一键部署（推荐，服务器无需下载源码）
 
-1. 将本仓库推送到 GitHub（`main` / `master` 分支或 `v*` 标签），`.github/workflows/docker-publish.yml` 会自动构建 `linux/amd64` 与 `linux/arm64` 双架构镜像并推送到 `ghcr.io/<你的小写用户名>/kairo-server:latest`。
-   - 首次发布后，若要在任意服务器上免登录拉取，请在 GitHub 仓库右侧 **Packages -> kairo-server -> Package settings** 中将可见性改为 **Public**（或在服务器上先 `docker login ghcr.io`）。
-2. 将 [deploy/docker-compose.yml](deploy/docker-compose.yml) 复制到服务器并把 `<your-github-username>` 改为你的小写 GitHub 用户名后直接启动：
+1. 将代码推送到 GitHub（`main` / `master` 分支或 `v*` 标签），`.github/workflows/docker-publish.yml` 会自动构建 `linux/amd64` 与 `linux/arm64` 双架构镜像并同时发布至：
+   - **Docker Hub**：`lemonli77/kairo-server:latest`（默认公开，NAS / 服务器可直接拉取）
+   - **GHCR（GitHub Container Registry 备用镜像）**：`ghcr.io/chnyouth/kairo-server:latest`
+2. 直接将 [deploy/docker-compose.yml](deploy/docker-compose.yml) 复制到 NAS / 服务器并启动：
 
 ```bash
 docker compose up -d
