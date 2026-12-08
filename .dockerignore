@@ -1,0 +1,9 @@
+node_modules
+dist
+out
+release
+.env
+apps/server/data
+apps/desktop
+.git
+*.log

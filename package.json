@@ -1,0 +1,22 @@
+{
+  "name": "bentodesk-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.10.0",
+  "scripts": {
+    "dev:server": "pnpm --filter @bentodesk/shared build && pnpm --filter @bentodesk/server dev",
+    "dev:desktop": "pnpm --filter @bentodesk/shared build && pnpm --filter @bentodesk/desktop dev",
+    "build": "pnpm --filter @bentodesk/shared build && pnpm --filter @bentodesk/server build && pnpm --filter @bentodesk/desktop build",
+    "typecheck": "pnpm --filter @bentodesk/shared typecheck && pnpm --filter @bentodesk/server typecheck && pnpm --filter @bentodesk/desktop typecheck",
+    "test": "pnpm --filter @bentodesk/server test",
+    "package:mac": "pnpm --filter @bentodesk/shared build && pnpm --filter @bentodesk/desktop package:mac",
+    "package:win": "pnpm --filter @bentodesk/shared build && pnpm --filter @bentodesk/desktop package:win"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "electron-liquid-glass",
+      "esbuild"
+    ]
+  }
+}

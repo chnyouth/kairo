@@ -1,0 +1,31 @@
+services:
+  server:
+    image: ${KAIRO_IMAGE:-ghcr.io/chnyouth/kairo-server:latest}
+    container_name: kairo-server
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3100}:3100"
+    environment:
+      NODE_ENV: production
+      PORT: 3100
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
+    volumes:
+      - kairo_data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3100/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  kairo_data:
