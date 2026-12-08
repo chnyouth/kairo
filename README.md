@@ -54,6 +54,16 @@ pnpm dev:desktop
 
 ### 方式一：拉取预构建镜像一键部署（推荐，服务器无需下载源码）
 
+#### 方式 1A：SSH 一行命令安装（带下载与就绪进度条）
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/chnyouth/kairo/main/deploy/install.sh | bash
+```
+
+> 可通过环境变量自定义端口或目录：`KAIRO_PORT=8080 KAIRO_DIR=/opt/kairo curl -fsSL https://raw.githubusercontent.com/chnyouth/kairo/main/deploy/install.sh | bash`
+
+#### 方式 1B：NAS Docker 面板粘贴 Compose 启动
+
 1. 将代码推送到 GitHub（`main` / `master` 分支或 `v*` 标签），`.github/workflows/docker-publish.yml` 会自动构建 `linux/amd64` 与 `linux/arm64` 双架构镜像并同时发布至：
    - **Docker Hub**：`lemonli77/kairo-server:latest`（默认公开，NAS / 服务器可直接拉取）
    - **GHCR（GitHub Container Registry 备用镜像）**：`ghcr.io/chnyouth/kairo-server:latest`
